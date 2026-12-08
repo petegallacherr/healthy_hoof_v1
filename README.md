@@ -28,3 +28,7 @@ Costs retain calculator assumptions: 15% annual production loss per unique lame 
 
 ## Validation
 Tested using the supplied QVPY MINDA export and fictional demo data in Chromium. The register loaded 27,933 records; 90 of the 95 trims on 20 January 2026 were inferred preventative; the five mixed-treatment cows remained clinical. Matched 1 June–30 November counts were 46 / 35 / 64 recorded lame cows and 30 / 35 / 64 with a recorded treatment. Full-season 2025/26 counts were 109 recorded lame cows and 263 clinical rows after the mob rule. No herd size, milk production or payout data was supplied, so actual costs and incidence rates remain unvalidated. No client data is bundled with this application. No hosted deployment performed.
+
+## v0.1.5 — affected hoof distribution
+
+Adds a season comparison of unique clinical cows per recorded hoof, front/hind and left/right involvement, multiple-hoof involvement, and cow-level location coverage. Recognises LF, RF, LR and RR, including space-separated combinations. Unrecognised or missing areas are not imputed. Percentages use location-known cows; categories overlap. The comparison respects existing season dates and clinical classifications. Generic upload wording and clearer annual production label. No changes to clinical filtering, financial calculations or recurrence logic.
