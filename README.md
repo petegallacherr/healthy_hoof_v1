@@ -1,5 +1,5 @@
 # Healthy Hoof – Herd Lameness Report
-**Version 0.1.4 · development prototype**
+**Version 0.1.6 · development prototype**
 
 A standalone static browser application for comparing one to three New Zealand dairy seasons. No database, third-party scripts, analytics or server-side processing. Uploaded data remains in browser memory until the page is refreshed or closed.
 
@@ -32,3 +32,15 @@ Tested using the supplied QVPY MINDA export and fictional demo data in Chromium.
 ## v0.1.5 — affected hoof distribution
 
 Adds a season comparison of unique clinical cows per recorded hoof, front/hind and left/right involvement, multiple-hoof involvement, and cow-level location coverage. Recognises LF, RF, LR and RR, including space-separated combinations. Unrecognised or missing areas are not imputed. Percentages use location-known cows; categories overlap. The comparison respects existing season dates and clinical classifications. Generic upload wording and clearer annual production label. No changes to clinical filtering, financial calculations or recurrence logic.
+
+## v0.1.6 — repeat cow, hoof and issue analysis
+
+The repeat-lameness summary is now a printable section after affected-hoof distribution, with a compact coloured comparison of the latest selected period against each earlier selected season separately (all available records in those historical seasons). It also compares separate estimated episodes within the latest selected period. The same cow is counted once per comparison; a cow may appear in multiple comparisons.
+
+Four mutually exclusive patterns are assigned in order: same single recognised hoof and same specific issue on two clinical rows; any shared recorded hoof without that precise match; recognised hooves on both sides but no recorded overlap; or insufficient recorded hoof location for comparison. Generic Other Lameness / Lameness and Overgrown Hoof do not establish a specific issue. Footrot and Between Claw/Footrot are normalised together. A multi-hoof entry may show shared involvement but cannot establish where an individual lesion occurred. The supporting indicators overlap, including same specific issue, different specific issues on the same single hoof, same issue on different single hooves, recorded treatment on both sides, and the exact match with treatment on both rows. Same hoof and issue requires a paired observation on each side, not independent matches of hoof and lesion.
+
+Records on opposing sides of a season boundary within the episode gap are flagged as possibly ongoing. This does not confirm a new incident. Within-season analysis compares only records from distinct estimated cow-level episodes. The grouping therefore may merge different feet in the same episode; multiple clinical rows may represent follow-up rather than separate treatments or episodes. No Treatment and blank treatment rows contribute clinical observations but not treatment evidence. Dates are Created Date, not necessarily treatment date.
+
+The expandable cow review can be filtered by comparison and recorded pattern, and shows the strongest recorded pair alongside the full history. The expanded CSV contains recorded hooves, specific issues, history, comparison patterns and example source observations for applicable evidence flags. Matches are provisional where cow number is the only identifier or where birth identity is inferred by linking a number. Ambiguously reused numbers without a birth ID are excluded from history. No change to existing classification, episode definition, costs or other report metrics.
+
+Validation: JavaScript syntax checked; the report-generation and export logic was executed with a minimal DOM test harness against synthetic cases and four previously supplied farm registers. Cases covered paired and unpaired lesion/hoof matches, generic conditions, multiple hooves, different feet, missing feet, unknown treatment, season boundary continuation, repeated clinical rows, birth ID and within-season episodes. The June–November 2026 test of these four historical registers found 37 latest-period cow numbers also recorded in 2025/26 across the four herds, but no recognisable hoof on both sides of any of those matches. Seven had matching specific issue labels. These are aggregate, provisional observations; recording omissions and reused cow numbers limit interpretation. No farm data is bundled. Full browser layout/printing was not verified in this environment; test the report and PDF in your normal Chrome/Edge browser before clinical use.
